@@ -54,13 +54,19 @@ The library can read/write text data from/to:
 Most reader/writer methods have both synchronous and asynchronous variants. 
 Most reader/writer methods supports uncompressed and compressed (zip,gzip) variants.
 
+### SLOT Code examples:
+
+* #### [Synchronous read & write](https://github.com/Avionworx/Gna.Iata/blob/master/SlotExample01_FileSynchronousReadWriteExample.cs) 
+
+--
+
 ### SSIM Code examples:
 
-* #### [Synchronous read & write](https://github.com/Avionworx/Gna.Iata/blob/master/Example01_FileSynchronousReadWriteExample.cs)
+* #### [Synchronous read & write](https://github.com/Avionworx/Gna.Iata/blob/master/SsimExample01_FileSynchronousReadWriteExample.cs)
 
-* #### [Asynchronous read & write from/to ZIP file](https://github.com/Avionworx/Gna.Iata/blob/master/Example02_ZipFileAsynchronousReadWriteExample.cs)
+* #### [Asynchronous read & write from/to ZIP file](https://github.com/Avionworx/Gna.Iata/blob/master/SsimExample02_ZipFileAsynchronousReadWriteExample.cs)
 
-* #### [Reading non compliant IATA legs](https://github.com/Avionworx/Gna.Iata/blob/master/Example03_ReadIATANonCompliantExample.cs) 
+* #### [Reading non compliant IATA legs](https://github.com/Avionworx/Gna.Iata/blob/master/SsimExample03_ReadIATANonCompliantExample.cs) 
 --
 
 # SSIM Reader Options
