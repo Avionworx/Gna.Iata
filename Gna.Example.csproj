@@ -2,17 +2,20 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFrameworks>net462;NetStandard2.1;net8.0;net9.0;net10.0</TargetFrameworks>
+    <TargetFrameworks>net462;NetStandard2.1;net10.0;net11.0</TargetFrameworks>
 	<ImplicitUsings>enable</ImplicitUsings>
 	<Nullable>enable</Nullable>
 	<LangVersion>14</LangVersion>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Gna.Iata" Version="1.0.0.896" />
+    <PackageReference Include="Gna.Iata" Version="1.0.0.1035" />
   </ItemGroup>
 
   <ItemGroup>
+    <None Update="sample.sir">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="sample.ssim">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

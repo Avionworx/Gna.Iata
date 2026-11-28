@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>README.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h2 id="about-gnaiata">About <a href="https://www.nuget.org/packages/Gna.Iata">Gna.Iata</a></h2>
+<h3 id="read-validate-parse-and-generate-iata-ssim-chapter-6-and-airport-coordination-slot-iata-manual-chapter-6-text-messages-with-ease">Read, validate, parse, and generate <a href="https://www.iata.org/en/publications/manuals/standard-schedules-information/">IATA SSIM (chapter 6) and Airport Coordination Slot (Iata manual chapter 6)</a> text messages with ease.</h3>
+<p>A streamlined library for reliable, standards-compliant airline &amp; airport data processing</p>
+<h2 id="code-samples">Code samples</h2>
+<h3 id="iata-manual-chapter-6-slot-parse-read-write-quick-start">IATA manual chapter 6 slot parse read write Quick Start</h3>
+<pre class="hljs"><code><div>           <span class="hljs-keyword">using</span> Gna.Iata;
+
+           <span class="hljs-comment">// Create Slot reader</span>
+           <span class="hljs-keyword">var</span> slotReader = SlotReader.Create();
+
+           <span class="hljs-comment">// Read</span>
+           <span class="hljs-keyword">var</span> slots = slotReader.ReadFromFile(<span class="hljs-string">"sample.sir"</span>);
+
+           <span class="hljs-comment">// Create Slot writer </span>
+           <span class="hljs-keyword">var</span> slotWriter = SlotWriter.Create(slots);
+
+           <span class="hljs-keyword">var</span> newFileName = System.IO.Path.GetRandomFileName() + <span class="hljs-string">".sir"</span>;
+
+           <span class="hljs-comment">// Save</span>
+           slotWriter.SaveToFile(newFileName);
+</div></code></pre>
+<h3 id="iata-manual-chapter-7-ssim-parse-read-write-quick-start">IATA manual chapter 7 Ssim parse read write Quick Start</h3>
+<pre class="hljs"><code><div>           <span class="hljs-keyword">using</span> Gna.Iata;
+
+           <span class="hljs-comment">// Create Ssim reader</span>
+           <span class="hljs-keyword">var</span> ssimReader = SsimReader.Create();
+
+           <span class="hljs-comment">// Read</span>
+           <span class="hljs-keyword">var</span> legs = ssimReader.ReadFromFile(<span class="hljs-string">"sample.ssim"</span>);
+
+           <span class="hljs-comment">// Create Ssim writer, with LocalTime output</span>
+           <span class="hljs-keyword">var</span> ssimWriter = SsimWriter.Create(legs, <span class="hljs-keyword">new</span> SsimWriterOptions() { LocalTime = <span class="hljs-literal">true</span> });
+
+           <span class="hljs-keyword">var</span> newFileName = System.IO.Path.GetRandomFileName() + <span class="hljs-string">".ssim"</span>;
+
+           <span class="hljs-comment">// Save</span>
+           ssimWriter.SaveToFile(newFileName);
+</div></code></pre>
+<h3 id="reader-and-writer-io-methods">Reader and Writer I/O Methods</h3>
+<p>The library can read/write text data from/to:</p>
+<ul>
+<li>a file</li>
+<li>a string</li>
+<li>a stream</li>
+</ul>
+<p>Most reader/writer methods have both synchronous and asynchronous variants.
+Most reader/writer methods supports uncompressed and compressed (zip,gzip) variants.</p>
+<h3 id="ssim-code-examples">SSIM Code examples:</h3>
+<ul>
+<li>
+<h4 id="synchronous-read--write"><a href="https://github.com/Avionworx/Gna.Iata/blob/master/Example01_FileSynchronousReadWriteExample.cs">Synchronous read &amp; write</a></h4>
+</li>
+<li>
+<h4 id="asynchronous-read--write-fromto-zip-file"><a href="https://github.com/Avionworx/Gna.Iata/blob/master/Example02_ZipFileAsynchronousReadWriteExample.cs">Asynchronous read &amp; write from/to ZIP file</a></h4>
+</li>
+<li>
+<h4 id="reading-non-compliant-iata-legs"><a href="https://github.com/Avionworx/Gna.Iata/blob/master/Example03_ReadIATANonCompliantExample.cs">Reading non compliant IATA legs</a></h4>
+</li>
+</ul>
+<p>--</p>
+<h1 id="ssim-reader-options">SSIM Reader Options</h1>
+<p>Options used by <code>SsimReaderOptions</code> when reading SSIM data.</p>
+<ul>
+<li>
+<p><strong>DisrespectLocalTimes</strong> – If <code>true</code>, local time information from the SSIM input is ignored.<br>
+The reader will not populate local-time related flight leg properties such as <code>STDLocal</code>, <code>STALocal</code>, <code>STDLocalDiff</code>, <code>STALocalDiff</code>, <code>PSTDLocal</code>, or <code>PSTALocal</code>.</p>
+</li>
+<li>
+<p><strong>IgnoreSegmentData</strong> – If <code>true</code>, segment data is not processed from the input.<br>
+This includes SSIM Segment Records / Record Type 4 data.</p>
+</li>
+<li>
+<p><strong>SuppressSsimErrors</strong> – If <code>true</code>, SSIM reading and parsing errors are suppressed and stored in <code>SsimErrors</code> instead of throwing exceptions.<br>
+<strong>Warning:</strong> Using this option may allow parsing to continue after invalid input, but the resulting data may be incomplete or incorrect.</p>
+</li>
+<li>
+<p><strong>SkipValidation</strong> – If <code>true</code>, flight legs are read without enforcing IATA compliance validation.<br>
+<strong>Warning:</strong> Using this option may allow invalid or non-compliant data to be loaded.</p>
+</li>
+</ul>
+<h1 id="ssim-writer-options">SSIM Writer Options</h1>
+<p>Options used by <code>SsimWriterOptions</code> when writing SSIM data.</p>
+<ul>
+<li>
+<p><strong>LocalTime</strong> – If <code>true</code>, the writer outputs SSIM data in local time mode.<br>
+If <code>false</code>, the writer outputs data in UTC mode.<br>
+When using local time mode, make sure local time information is available on the flight legs, such as <code>STDLocal</code> / <code>STALocal</code>, or <code>STDLocalDiff</code> / <code>STALocalDiff</code>.</p>
+</li>
+<li>
+<p><strong>SkipTimezoneDifferences</strong> – If <code>true</code>, UTC/local time differences are not written to the SSIM output.<br>
+This affects properties such as <code>STDLocalDiff</code> and <code>STALocalDiff</code>.</p>
+</li>
+<li>
+<p><strong>IgnoreDuplicates</strong> – If <code>true</code>, duplicate flight legs are ignored instead of causing an exception.<br>
+<strong>Warning:</strong> Using this option may cause data loss or produce incomplete output.</p>
+</li>
+<li>
+<p><strong>SkipValidation</strong> – If <code>true</code>, flight leg data is written without enforcing IATA compliance validation.<br>
+<strong>Warning:</strong> Using this option may produce invalid or non-compliant SSIM output.</p>
+</li>
+<li>
+<p><strong>BypassFrequencyRate</strong> – If <code>true</code>, the weekly frequency rate is not used when generating the SSIM output.</p>
+</li>
+<li>
+<p><strong>WithDateVariation</strong> – If <code>true</code>, optional date variation information is included in the SSIM output.</p>
+</li>
+<li>
+<p><strong>WithoutSegmentData</strong> – If <code>true</code>, segment data is ignored and not written to the SSIM output.<br>
+<strong>Warning:</strong> Using this option may cause segment-level data loss.</p>
+</li>
+</ul>
+<hr>
+
+</body>
+</html>
