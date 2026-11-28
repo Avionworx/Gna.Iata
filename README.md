@@ -1,6 +1,30 @@
-### AvionWorx [Gna.Iata](https://www.nuget.org/packages/Gna.Iata) code examples
+## About [Gna.Iata](https://www.nuget.org/packages/Gna.Iata)  
 
-### IATA ssim parse read write Quick Start
+### Read, validate, parse, and generate [IATA SSIM (chapter 6) and Airport Coordination Slot (Iata manual chapter 6)](https://www.iata.org/en/publications/manuals/standard-schedules-information/) text messages with ease. 
+A streamlined library for reliable, standards-compliant airline & airport data processing
+
+## Code samples
+
+### IATA manual chapter 6 slot parse read write Quick Start
+ ```csharp
+            using Gna.Iata;
+
+            // Create Slot reader
+            var slotReader = SlotReader.Create();
+
+            // Read
+            var slots = slotReader.ReadFromFile("sample.sir");
+
+            // Create Slot writer 
+            var slotWriter = SlotWriter.Create(slots);
+
+            var newFileName = System.IO.Path.GetRandomFileName() + ".sir";
+
+            // Save
+            slotWriter.SaveToFile(newFileName);
+```
+
+### IATA manual chapter 7 Ssim parse read write Quick Start
  ```csharp
             using Gna.Iata;
 
@@ -19,26 +43,25 @@
             ssimWriter.SaveToFile(newFileName);
 ```
 
-### Code examples:
-
-* #### [Synchronous read & write](https://github.com/Avionworx/Gna.Iata/blob/master/Example01_FileSynchronousReadWriteExample.cs)
-
-* #### [Asynchronous read & write from/to ZIP file](https://github.com/Avionworx/Gna.Iata/blob/master/Example02_ZipFileAsynchronousReadWriteExample.cs)
-
-* #### [Reading non compliant IATA legs](https://github.com/Avionworx/Gna.Iata/blob/master/Example03_ReadIATANonCompliantExample.cs)
-
---
-
-# SSIM Reader and Writer I/O Methods
+### Reader and Writer I/O Methods
  
-The library can read/write SSIM data from/to:
-
+The library can read/write text data from/to:
+  
 - a file
 - a string
 - a stream 
 
 Most reader/writer methods have both synchronous and asynchronous variants. 
 Most reader/writer methods supports uncompressed and compressed (zip,gzip) variants.
+
+### SSIM Code examples:
+
+* #### [Synchronous read & write](https://github.com/Avionworx/Gna.Iata/blob/master/Example01_FileSynchronousReadWriteExample.cs)
+
+* #### [Asynchronous read & write from/to ZIP file](https://github.com/Avionworx/Gna.Iata/blob/master/Example02_ZipFileAsynchronousReadWriteExample.cs)
+
+* #### [Reading non compliant IATA legs](https://github.com/Avionworx/Gna.Iata/blob/master/Example03_ReadIATANonCompliantExample.cs) 
+--
 
 # SSIM Reader Options
 
