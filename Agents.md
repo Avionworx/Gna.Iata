@@ -202,7 +202,7 @@ If an application modifies flight schedules, ensure the generated SSIM output is
 
 When generating .NET applications using Gna.Iata:
 
-- Prefer modern C# and supported .NET versions.
+- Prefer supported .NET versions.
 - Use dependency injection where appropriate.
 - Use asynchronous I/O in web applications and long-running services.
 - Avoid loading large files entirely into memory when streaming is more appropriate.
