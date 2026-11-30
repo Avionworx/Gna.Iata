@@ -108,3 +108,7 @@ Options used by `SsimWriterOptions` when writing SSIM data.
 - **WithoutSegmentData** – If `true`, segment data is ignored and not written to the SSIM output.  
   **Warning:** Using this option may cause segment-level data loss.
 ---
+
+### Licencing
+
+This repository is licensed under MIT. The Gna.Iata library, distributed separately as a NuGet package, is subject to its own licensing terms.
