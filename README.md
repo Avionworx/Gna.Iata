@@ -1,6 +1,6 @@
 ## About [Gna.Iata](https://www.nuget.org/packages/Gna.Iata)  
 
-### Read, validate, parse, and generate [Standard Schedules Information Manual (SSIM) (chapter 6 and chapter 7)](https://www.iata.org/en/publications/manuals/standard-schedules-information/) ssim and slot messages with ease. A streamlined library for reliable, standards-compliant airline & airport data processing.
+### Read, validate, parse, and generate ssim and slot messages with ease. A streamlined library for reliable, standards-compliant airline & airport data processing following [Standard Schedules Information Manual (SSIM) (chapter 6 and chapter 7)](https://www.iata.org/en/publications/manuals/standard-schedules-information/)
 
 ## Code samples
 
